@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fearless Draft HQ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="title-group">
+        <h1>Fearless Draft HQ</h1>
+        <p class="subtitle">LoL Fearless Draft (Bo5) planning board</p>
+      </div>
+    </header>
+
+    <section class="series-setup-bar">
+      <div class="team-input-group blue-team-input">
+        <label for="blue-team-name">Blue Team</label>
+        <input type="text" id="blue-team-name" placeholder="Enter Blue Team..." value="Blue Side">
+      </div>
+      
+      <div class="series-status">
+        <span class="game-indicator">Game 1</span>
+        <div class="series-score">0 : 0</div>
+        <button id="new-series-btn" class="btn btn-secondary">New Series</button>
+      </div>
+
+      <div class="team-input-group red-team-input">
+        <label for="red-team-name">Red Team</label>
+        <input type="text" id="red-team-name" placeholder="Enter Red Team..." value="Red Side">
+      </div>
+    </section>
+
+    <main class="main-layout">
+      <!-- Column 1: Champion Pool Panel -->
+      <section class="panel champion-pool-panel">
+        <div class="panel-header">
+          <h2>Champion Pool</h2>
+          <div class="search-box">
+            <input type="search" id="champion-search" placeholder="Search champion..." aria-label="Search champions">
+          </div>
+        </div>
+        <div id="champion-grid" class="champion-grid"></div>
+      </section>
+
+      <!-- Column 2: Draft Board Panel -->
+      <section class="panel draft-board-panel">
+        <div id="phase-banner" class="phase-banner">Scaffold ready — draft engine not yet connected</div>
+        
+        <div class="draft-board-content">
+          <div class="team-draft-column blue-column">
+            <h3 class="team-label blue-label">Blue Side</h3>
+            
+            <div class="draft-section">
+              <h4>Bans</h4>
+              <div class="ban-row" id="blue-bans">
+                <div class="slot ban-slot empty" data-slot-type="ban" data-team="blue" data-index="0"><span>1</span></div>
+                <div class="slot ban-slot empty" data-slot-type="ban" data-team="blue" data-index="1"><span>2</span></div>
+                <div class="slot ban-slot empty" data-slot-type="ban" data-team="blue" data-index="2"><span>3</span></div>
+                <div class="slot ban-slot empty" data-slot-type="ban" data-team="blue" data-index="3"><span>4</span></div>
+                <div class="slot ban-slot empty" data-slot-type="ban" data-team="blue" data-index="4"><span>5</span></div>
+              </div>
+            </div>
+
+            <div class="draft-section">
+              <h4>Picks</h4>
+              <div class="pick-list" id="blue-picks">
+                <div class="slot pick-slot empty" data-slot-type="pick" data-team="blue" data-index="0"><span class="slot-num">B1</span><span class="slot-name">Empty</span></div>
+                <div class="slot pick-slot empty" data-slot-type="pick" data-team="blue" data-index="1"><span class="slot-num">B2</span><span class="slot-name">Empty</span></div>
+                <div class="slot pick-slot empty" data-slot-type="pick" data-team="blue" data-index="2"><span class="slot-num">B3</span><span class="slot-name">Empty</span></div>
+                <div class="slot pick-slot empty" data-slot-type="pick" data-team="blue" data-index="3"><span class="slot-num">B4</span><span class="slot-name">Empty</span></div>
+                <div class="slot pick-slot empty" data-slot-type="pick" data-team="blue" data-index="4"><span class="slot-num">B5</span><span class="slot-name">Empty</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="team-draft-column red-column">
+            <h3 class="team-label red-label">Red Side</h3>
+            
+            <div class="draft-section">
+              <h4>Bans</h4>
+              <div class="ban-row" id="red-bans">
+                <div class="slot ban-slot empty" data-slot-type="ban" data-team="red" data-index="0"><span>1</span></div>
+                <div class="slot ban-slot empty" data-slot-type="ban" data-team="red" data-index="1"><span>2</span></div>
+                <div class="slot ban-slot empty" data-slot-type="ban" data-team="red" data-index="2"><span>3</span></div>
+                <div class="slot ban-slot empty" data-slot-type="ban" data-team="red" data-index="3"><span>4</span></div>
+                <div class="slot ban-slot empty" data-slot-type="ban" data-team="red" data-index="4"><span>5</span></div>
+              </div>
+            </div>
+
+            <div class="draft-section">
+              <h4>Picks</h4>
+              <div class="pick-list" id="red-picks">
+                <div class="slot pick-slot empty" data-slot-type="pick" data-team="red" data-index="0"><span class="slot-num">R1</span><span class="slot-name">Empty</span></div>
+                <div class="slot pick-slot empty" data-slot-type="pick" data-team="red" data-index="1"><span class="slot-num">R2</span><span class="slot-name">Empty</span></div>
+                <div class="slot pick-slot empty" data-slot-type="pick" data-team="red" data-index="2"><span class="slot-num">R3</span><span class="slot-name">Empty</span></div>
+                <div class="slot pick-slot empty" data-slot-type="pick" data-team="red" data-index="3"><span class="slot-num">R4</span><span class="slot-name">Empty</span></div>
+                <div class="slot pick-slot empty" data-slot-type="pick" data-team="red" data-index="4"><span class="slot-num">R5</span><span class="slot-name">Empty</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="draft-actions">
+          <button id="complete-game-btn" class="btn btn-primary" style="display: none;">Complete Game</button>
+          <div id="winner-actions" class="winner-actions" style="display: none;">
+            <button id="blue-win-btn" class="btn btn-blue-win">Blue won</button>
+            <button id="red-win-btn" class="btn btn-red-win">Red won</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 3: Right Sidebar -->
+      <aside class="sidebar-layout">
+        <section class="panel fearless-panel">
+          <div class="panel-header">
+            <h3>Fearless Locked</h3>
+            <span class="badge">Locked from Series</span>
+          </div>
+          <div id="fearless-locked" class="fearless-locked-container">
+            <p class="placeholder-text">No champions locked yet (Game 1).</p>
+          </div>
+        </section>
+
+        <section class="panel pool-status-panel">
+          <div class="panel-header">
+            <h3>Pool Status</h3>
+          </div>
+          <div class="pool-counter-wrapper">
+            <span class="counter-label">Champions Available</span>
+            <span id="pool-remaining" class="counter-value">0</span>
+          </div>
+        </section>
+
+        <section class="panel tendencies-panel">
+          <div class="panel-header">
+            <h3>Opponent Tendencies</h3>
+          </div>
+          <div class="tendency-panel-body">
+            <div class="tendency-controls">
+              <select id="tendency-team-select" class="tendency-select" aria-label="Select Opponent Team"></select>
+              <div id="tendency-source-note" class="tendency-source-note"></div>
+            </div>
+            <div id="tendency-content" class="tendency-content">
+              <p class="placeholder-text">Tendency panel loading…</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
